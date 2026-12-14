@@ -297,7 +297,7 @@ var MAP_KEYS = ['cluster', 'hud', 'hud_width_pct', 'hud_offset_x', 'hud_offset_y
  * refuses to start with any of FEATURE_KEYS in; no release before 0.10.9
  * reads FEATURES. */
 var FEATURES = path.join(STATE_DIR, 'features.conf');
-var FEATURE_KEYS = ['hosted_vpp_scale', 'always_packed'];
+var FEATURE_KEYS = ['hosted_vpp_scale', 'always_packed', 'carplay_res'];
 
 /* A key = value file's settings (a key += value line's value as the key's);
  * none when it cannot be read. */
@@ -2075,8 +2075,11 @@ function planArgs(panel, mode) {
     var args = ['--panel', panel];
     if (mode === 'udp') args.push('--sink', 'udp://127.0.0.1:' + UDP_PORT + '?mime_type=video/H264');
     else if (mode !== 'avb') args.push('--capture', FIFO);
-    return args;
+    return withRes(args);
 }
+
+/* adivro: every carplay plan asks the phone for carplay_res.js's size. */
+function withRes(args) { return require('./carplay_res.js').withRes(args, FEATURES); }
 
 /* Android Auto's: aapd.conf and the owner's density and turn-card
  * setting. */
@@ -2336,7 +2339,7 @@ function inmemHook(which, cb) {
          * whose sites the patcher finds and verifies is planned, on trial
          * until it ran healthy on this car. */
         var keep = rec && rec.enabled === true && Array.isArray(rec.args) && rec.args.length ? rec.args : null;
-        inmemApply(CP, keep || planArgs('high', 'avb'), true, function (err, roErr, activation, conflict2, why) {
+        inmemApply(CP, keep ? withRes(keep) : planArgs('high', 'avb'), true, function (err, roErr, activation, conflict2, why) {
             if (roErr) log('WARNING: ' + roErr.message + ' — the next head-unit start mounts / read-only again');
             if (conflict2) { out(0, 'carplay left as it is: ' + conflict2, conflict2); return; }
             if (err) { out(1, 'applying the map patch failed: ' + err.message); return; }

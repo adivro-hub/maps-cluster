@@ -153,7 +153,8 @@ function targets(o) {
             foreignIn: function () { return require('./carplay_patch.js').foreignIn(o.carplay); },
             /* the plan's arguments for a patch in the file put back (drec, its record) */
             planArgs: function (drec) {
-                return ['--panel', 'high'];
+                /* adivro: with the phone's map size (carplay_res.js) */
+                return require('./carplay_res.js').withRes(['--panel', 'high'], path.join(dir, 'features.conf'));
             },
             check: function (i, cur) {
                 if (!exists(o.carplay + '.woc-orig')) return null;

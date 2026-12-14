@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+adivro: the app's own copy, *Maps on cluster (adivro)*. The status no
+longer calls the patch outdated for the 1632x720 size waze-on-cluster
+asks CarPlay for.
+
 ## 0.7.2
 
 While BMW's navigation guides a route of its own, the cluster and HUD maps

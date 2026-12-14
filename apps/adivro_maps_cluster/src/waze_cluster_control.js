@@ -110,8 +110,10 @@ const TURN_CARD_EXAMPLE_MS = 10000;
 /* Why a restart failed, by patchd's code (English keys of src/i18n.js). */
 const RESTART_FAILED = { refused: 'not accepted', stayed: 'the head unit stayed on', error: 'command failed' };
 
-/* The native central-map slot's size, which the patch advertises to the phone. */
-const SIZE = '1088x480';
+/* The sizes the patch advertises to the phone: the native central-map slot's, and
+ * (adivro) the 1.5x one waze-on-cluster plans by default (patchd.js carplay_res). */
+const SIZES = ['1088x480', '1632x720'];
+const SIZE = SIZES[0];
 /* The HUD map's size: HUD_STEP_PCT steps from HUD_MIN_PCT to HUD_MAX_PCT (85 %, the widest the HUD shows
  * whole), HUD_SIZE_STEPS of them. Standard (0) counts as HUD_STANDARD_PCT, about what the fitted box is. */
 const HUD_MIN_PCT = 30, HUD_MAX_PCT = 85, HUD_STEP_PCT = 5, HUD_STANDARD_PCT = 57;
@@ -921,7 +923,7 @@ class WazeClusterControl extends EventEmitter {
      * none), or the URLs the phone is asked for in a form an earlier release wrote. */
     _outdated(ps) {
         return !!((ps.mode && ps.mode !== 'avb') || (ps.panel && ps.panel !== 'high') ||
-            (ps.res && ps.res !== SIZE) || ps.safe || ps.mapurl === 'outdated');
+            (ps.res && SIZES.indexOf(ps.res) < 0) || ps.safe || ps.mapurl === 'outdated');
     }
 
     /* ---- the turn card over the map ---- */

@@ -1055,7 +1055,7 @@ async function main() {
     ok('a patch in carplay\'s file at the boot step: put back as it ships before carplay starts, planned there and that start armed',
         bootStep.status === 0 && /in-memory patch planned/.test(bootStep.stdout) && /carplay boot check: armed/.test(bootStep.stdout) && disk() === sha(SRCBUF) &&
         armed() && !!toPlan && toPlan.enabled === true && !toPlan.needsPlan && !!inmem.current('carplay') &&
-        JSON.stringify(toPlan.args) === JSON.stringify(['--panel', 'high']) && ro(),
+        JSON.stringify(toPlan.args) === JSON.stringify(['--panel', 'high', '--res', '1632x720']) && ro(),
         JSON.stringify([bootStep.stdout.slice(-600), toPlan]));
     runs(TGT);
     var wc2 = watcher.command(Object.assign({}, ENV, { WOC_RECOVERY_TICK_MS: '100' }));

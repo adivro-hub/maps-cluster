@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+adivro: CarPlay is asked for its cluster map at 1632x720 (1.5 times the
+pixels each way, the same 138x61 mm), and `hosted_vpp_scale` is on by
+default, so a cluster theme that hosts the map shows a part of the phone's
+whole picture instead of an enlarged part of the 1088x480 map.
+`carplay_res = WxH` in `/var/opt/waze-on-cluster/features.conf` asks for
+another size, `carplay_res = default` for the 1088x480 of before; the next
+plan (Patch, or an install) takes it.
+
 ## 0.16.7
 
 While BMW's navigation guides a route of its own, the map is off on the
