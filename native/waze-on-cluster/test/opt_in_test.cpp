@@ -77,7 +77,8 @@ int main()
     std::string err;
     ok("shipped: waze-on-cluster.conf reads", shipped.load("waze-on-cluster.conf", &err));
     ok("shipped: features_file is the file patchd writes", shipped.str("features_file") == "/var/opt/waze-on-cluster/features.conf");
-    ok("shipped: the opt-in keys off", shipped.str("hosted_vpp_scale") == "0" && shipped.str("always_packed") == "0");
+    /* adivro: hosted_vpp_scale ships on (the CarPlay map at 1632x720, patchd.js carplay_res) */
+    ok("shipped: hosted_vpp_scale on, always_packed off", shipped.str("hosted_vpp_scale") == "1" && shipped.str("always_packed") == "0");
     ok("shipped: no local_conf, no target", !sets("waze-on-cluster.conf", "local_conf") && !sets("waze-on-cluster.conf", "target"));
     std::printf(failures ? "%d FAILED\n" : "all ok\n", failures);
     return failures ? 1 : 0;
