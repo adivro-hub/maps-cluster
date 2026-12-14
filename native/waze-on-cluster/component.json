@@ -3,7 +3,7 @@
   "kind": "tool",
   "version": "0.16.7",
   "license": "GPL-3.0-or-later",
-  "title": "Maps on cluster",
+  "title": "Maps on cluster (adivro)",
   "description": "Runs the cluster map in the background. It is installed with the Maps on cluster app, which you use to control it.",
   "requires": {
     "mgu-deploy": "0.8.35",

@@ -162,10 +162,10 @@ jobs:
         run: rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)" --profile minimal --component clippy
       - if: needs.changes.outputs.waze-on-cluster == 'true'
         run: make -C native/waze-on-cluster test
-      - run: node apps/robertn_waze_cluster/tools/test_control.js
-      - run: node apps/robertn_waze_cluster/tools/test_page.js
-      - run: node apps/robertn_waze_cluster/tools/test_profiles.js
-      - run: node apps/robertn_waze_cluster/tools/test_i18n.js
+      - run: node apps/adivro_maps_cluster/tools/test_control.js
+      - run: node apps/adivro_maps_cluster/tools/test_page.js
+      - run: node apps/adivro_maps_cluster/tools/test_profiles.js
+      - run: node apps/adivro_maps_cluster/tools/test_i18n.js
 
   waze-on-cluster-x86:
     needs: changes

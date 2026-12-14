@@ -75,7 +75,9 @@ function appTitle(stagedDir) {
  * own section for an id wins over the fallback. New app ids carry this
  * prefix. A repository's release/repo.json, when it has one, lists
  * "unprefixedAppIds" that predate the rule. */
-const APP_ID_PREFIX = 'robertn_';
+const APP_ID_PREFIX = 'adivro_';
+/* Tools this repository keeps only to build against, never publishes: they come from robertnisipeanu/idrive-apps. */
+const UPSTREAM_TOOLS = ['cluster-render'];
 const APP_TREE = 'package';
 const REPO_RULES = fs.existsSync(path.join(__dirname, 'repo.json')) ? readJson(path.join(__dirname, 'repo.json')) : {};
 const UNPREFIXED_APP_IDS = REPO_RULES.unprefixedAppIds || [];
@@ -231,6 +233,10 @@ function components(root = REPO) {
         });
     };
     fs.readdirSync(path.join(root, 'native')).sort().forEach((id) => {
+        // adivro: cluster-render stays Robert's (his source); this repository only builds against it
+        if (UPSTREAM_TOOLS.indexOf(id) >= 0) {
+            return;
+        }
         const dir = `native/${id}`;
         tool(dir, id, [dir, `:(exclude,glob)${dir}/*.md`, `:(exclude,glob)${dir}/**/test/**`]);
     });

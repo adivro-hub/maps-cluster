@@ -1,13 +1,13 @@
 # cluster-render
 
 Cluster renderer draws apps' content, such as the
-[Maps on cluster](../../apps/robertn_waze_cluster) map, on the instrument
+[Maps on cluster](../../apps/adivro_maps_cluster) map, on the instrument
 cluster and the head-up display of a BMW with iDrive 7 or iDrive 8.
 
 You don't install or use it on its own. The Store installs it with the apps
 that need it, and there is nothing to set up. If something an app draws doesn't
 show, follow that app's instructions; for Maps on cluster, see
-[If the map doesn't show](../../apps/robertn_waze_cluster/README.md#if-the-map-doesnt-show).
+[If the map doesn't show](../../apps/adivro_maps_cluster/README.md#if-the-map-doesnt-show).
 
 ## For developers
 

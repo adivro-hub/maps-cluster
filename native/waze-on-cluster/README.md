@@ -1,13 +1,13 @@
 # waze-on-cluster
 
-The part of [Maps on cluster](../../apps/robertn_waze_cluster) that runs in
+The part of [Maps on cluster](../../apps/adivro_maps_cluster) that runs in
 the background: it puts the CarPlay or Android Auto map on the instrument
 cluster of a BMW with iDrive 7.
 
 You don't install or use it on its own. The Store installs it with the
 **Maps on cluster** app, and you control it from that app. Settings, what to
 do if the map doesn't show, and how to send logs:
-[Maps on cluster](../../apps/robertn_waze_cluster/README.md).
+[Maps on cluster](../../apps/adivro_maps_cluster/README.md).
 
 ## For developers
 
@@ -15,7 +15,7 @@ Shows the CarPlay instrument-cluster map (Waze, Apple Maps or Google Maps),
 or Android Auto's (Google Maps), on the instrument cluster of a BMW with an
 iDrive 7 head unit (MGU). It runs as root tools on the head unit and is
 driven from the HMI by the companion app
-[robertn_waze_cluster](../../apps/robertn_waze_cluster).
+[adivro_maps_cluster](../../apps/adivro_maps_cluster).
 
 Both send the cluster map only as H.264 video, with no map data, so this is
 a video pipeline:
@@ -43,7 +43,7 @@ a video pipeline:
 
 ### Install and remove
 
-The Store installs it with the app `robertn_waze_cluster`; it requires
+The Store installs it with the app `adivro_maps_cluster`; it requires
 `cluster-render` and `mgu-deploy` (`component.json`, `"requires"`).
 
 **Install.** The deploy tool runs `patchd.js activate` as root. On a car

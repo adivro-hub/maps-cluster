@@ -1,4 +1,16 @@
-# idrive-apps
+# idrive-apps (adivro)
+
+A modified copy of [robertnisipeanu/idrive-apps](https://github.com/robertnisipeanu/idrive-apps)
+(GPL-3.0-or-later), for one car. Changes from the original:
+
+- the iDrive app's id is `adivro_maps_cluster` and its titles say "(adivro)";
+- the catalog publishes only the app and `waze-on-cluster`; `cluster-render`
+  is built against here but installed from Robert's source.
+
+Install: remove Robert's *Maps on cluster* (app and tool) first, keep his
+*Cluster renderer*, then install *Maps on cluster (adivro)* from the source
+`adivro-hub/maps-cluster`.
+
 
 Apps for the iDrive 7 head unit of a BMW, installed from the
 [mgu Store](https://github.com/robertnisipeanu/mgu-store).
@@ -20,7 +32,7 @@ supported car the map turns on by itself; you don't need to press anything
 in the app.
 
 Settings, what to do if the map doesn't show, and how to send logs:
-[Maps on cluster](apps/robertn_waze_cluster/README.md).
+[Maps on cluster](apps/adivro_maps_cluster/README.md).
 
 ### On the head-up display
 
@@ -44,7 +56,7 @@ and temperatures, is a separate app.)*
 |---|---|
 | [`native/cluster-render`](native/cluster-render) | the cluster renderer: one service that draws every app's layers on the instrument cluster and the HUD, on iDrive 7 and iDrive 8 |
 | [`native/waze-on-cluster`](native/waze-on-cluster) | the CarPlay map (Waze, Apple Maps or Google Maps), or Android Auto's, on the instrument cluster, drawn through cluster-render |
-| [`apps/robertn_waze_cluster`](apps/robertn_waze_cluster) | the iDrive app for it: where the map shows, the patches' status and buttons, Logs |
+| [`apps/adivro_maps_cluster`](apps/adivro_maps_cluster) | the iDrive app for it: where the map shows, the patches' status and buttons, Logs |
 | [`release`](release) | builds and publishes the Store catalog |
 | `tools` | `oap_pack.js`, `oap_link.js`: pack the app |
 
@@ -60,9 +72,9 @@ renderer.
 ```sh
 make -C native/cluster-render test test-x86 target    # host tests; the unit's toolchain and binary (Docker)
 make -C native/waze-on-cluster test test-x86 target
-node apps/robertn_waze_cluster/tools/test_control.js
-node apps/robertn_waze_cluster/tools/test_page.js
-node apps/robertn_waze_cluster/tools/test_i18n.js
+node apps/adivro_maps_cluster/tools/test_control.js
+node apps/adivro_maps_cluster/tools/test_page.js
+node apps/adivro_maps_cluster/tools/test_i18n.js
 node release/test/release_test.js
 node release/release.js check                         # reproducible artifacts
 ```
@@ -82,4 +94,4 @@ keep their own licenses: the RAMSES and vsomeip interfaces in cluster-render
 card's Roboto glyphs in waze-on-cluster (Apache-2.0,
 [`native/waze-on-cluster/LICENSES/Apache-2.0.txt`](native/waze-on-cluster/LICENSES/Apache-2.0.txt),
 installed with the tool), Project Nayuki's QR code generator in
-robertn_waze_cluster (MIT).
+adivro_maps_cluster (MIT).

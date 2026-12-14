@@ -177,10 +177,11 @@ test('the build tree holds a submodule at its recorded commit; one its checkout 
 test('the Waze chain: app -> waze-on-cluster -> cluster-render and a hook-running deploy tool', () => {
     const all = components();
     const byId = (id) => all.find((c) => c.id === id);
-    const app = byId('robertn_waze_cluster');
+    const app = byId('adivro_maps_cluster');
     const tool = byId('waze-on-cluster');
-    const renderer = byId('cluster-render');
-    assert.ok(app && tool && renderer, 'all three are releasable');
+    // adivro: cluster-render comes from Robert's source, never from this one
+    assert.ok(app && tool, 'the app and the tool are releasable');
+    assert.ok(!byId('cluster-render'), 'cluster-render is not published here');
     assert.deepStrictEqual(app.mguHmi, ['ID7']);
     assert.deepStrictEqual(Object.keys(app.requires), ['waze-on-cluster']);
     assert.ok(catalog.compareVersions(tool.version, app.requires['waze-on-cluster']) >= 0,
@@ -188,9 +189,7 @@ test('the Waze chain: app -> waze-on-cluster -> cluster-render and a hook-runnin
     assert.deepStrictEqual(Object.keys(tool.requires), ['mgu-deploy', 'cluster-render'], 'the deploy tool installs first');
     assert.strictEqual(tool.requires['mgu-deploy'], '0.8.35', 'hooks, recmgr and crashNames names on the lists, the deactivate before a rollback or downgrade, and recmgr-seen.json');
     const needs = tool.requires['cluster-render'];
-    assert.ok(needs === 'next' || (catalog.SEMVER.test(needs) && catalog.compareVersions(renderer.version, needs) >= 0),
-        'the renderer released beside it meets the tool\'s minimum, or is the one released with it');
-    assert.deepStrictEqual(renderer.requires, { 'mgu-deploy': '0.4.0' });
+    assert.ok(catalog.SEMVER.test(needs), 'a released version of Robert\'s renderer, never "next"');
     assert.deepStrictEqual(tool.mguHmi, ['ID7']);
     const c = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'native', 'waze-on-cluster', 'component.json'), 'utf8'));
     assert.deepStrictEqual(c.activate, ['node', 'patchd.js', 'activate']);
@@ -212,11 +211,9 @@ test('the Waze chain: app -> waze-on-cluster -> cluster-render and a hook-runnin
     assert.ok(/^EnvironmentFile=-\/run\/woc-preload\/aapd\.env$/m.test(fs.readFileSync(path.join(woc, c.dropins[2].from), 'utf8')));
     assert.ok(fs.readFileSync(path.join(woc, 'patch', 'patchd.js'), 'utf8')
         .includes(`'/etc/systemd/system/${c.dropins[1].unit}.d/${c.dropins[1].name}'`));
-    assert.deepStrictEqual(renderer.mguHmi, ['ID7', 'ID8'], 'the renderer serves iDrive 8 too');
     // the Store removes the app, then the tool, then the renderer
     assert.strictEqual(app.uninstallable, true);
     assert.strictEqual(tool.uninstallable, true);
-    assert.strictEqual(renderer.uninstallable, true);
 });
 
 function fixtureTexts(files) {
@@ -399,14 +396,14 @@ test('versions: a CHANGELOG without what changed stops the release; "next" names
 });
 
 test('icons: the app\'s entry names <id>.png with the sha256 of the PNG its entry point shows; a tool\'s none', () => {
-    const app = components().find((c) => c.id === 'robertn_waze_cluster');
-    const png = path.join(__dirname, '..', '..', 'apps', 'robertn_waze_cluster', 'package', 'rhmiData', 'variantGroups', 'Common',
-        'images', 'robertn_waze_cluster_icon.png');
+    const app = components().find((c) => c.id === 'adivro_maps_cluster');
+    const png = path.join(__dirname, '..', '..', 'apps', 'adivro_maps_cluster', 'package', 'rhmiData', 'variantGroups', 'Common',
+        'images', 'adivro_maps_cluster_icon.png');
     const sha = require('crypto').createHash('sha256').update(fs.readFileSync(png)).digest('hex');
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mgu-rel-icon-'));
     fs.writeFileSync(path.join(out, 'a.tgz'), 'x');
     const entry = catalogEntry(app, path.join(out, 'a.tgz'));
-    assert.strictEqual(entry.icon, 'robertn_waze_cluster.png');
+    assert.strictEqual(entry.icon, 'adivro_maps_cluster.png');
     assert.strictEqual(entry.iconSha256, sha);
     components().filter((c) => c.kind === 'tool').forEach((c) => assert.strictEqual(catalogEntry(c, path.join(out, 'a.tgz')).icon, undefined));
 });
@@ -425,12 +422,12 @@ test('an app\'s staged tree has no version in its folder name', () => {
 });
 
 test('unmetRequires: same-repo requirements must be met; external catalog components like mgu-deploy are allowed', () => {
-    const known = ['robertn_waze_cluster', 'waze-on-cluster', 'cluster-render'];
+    const known = ['adivro_maps_cluster', 'waze-on-cluster', 'cluster-render'];
     const current = new Map([
         ['cluster-render', { id: 'cluster-render', version: '0.2.0', requires: { 'mgu-deploy': '0.4.0' } }],
         ['waze-on-cluster', { id: 'waze-on-cluster', version: '0.14.18', requires: { 'mgu-deploy': '0.7.17', 'cluster-render': '0.2.0' } }]
     ]);
-    const app = (min) => ({ id: 'robertn_waze_cluster', version: '0.6.18', requires: { 'waze-on-cluster': min } });
+    const app = (min) => ({ id: 'adivro_maps_cluster', version: '0.6.18', requires: { 'waze-on-cluster': min } });
     assert.deepStrictEqual(unmetRequires([app('0.14.18')], current, known), [],
         'met same-repo requirement and external mgu-deploy pass');
     assert.match(unmetRequires([app('0.14.19')], current, known).join(),
